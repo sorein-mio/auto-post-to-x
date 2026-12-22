@@ -193,12 +193,6 @@ function post_to_x_api($tweet_text, $api_key, $api_secret, $access_token, $acces
         
         // APIリクエストを実行
         $twitter = new TwitterAPIExchange($settings);
-        if (!defined('CURL_OPTS')) {
-            define('CURL_OPTS', array(
-                CURLOPT_SSL_VERIFYPEER => false,
-                CURLOPT_SSL_VERIFYHOST => false
-            ));
-        }
         $result = $twitter->buildOauth($url, 'POST')
                          ->setPostfields($postfields)
                          ->performRequest();
